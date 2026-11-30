@@ -42,4 +42,20 @@ public class ProductController {
     public List<Product> search(@RequestParam String name){
         return productServices.findByName(name);
     }
+//
+//    @PostMapping("/DigitalProduct")
+//    public Product requestProductController(@RequestBody Product DigitalProduct){return productServices.addProduct(DigitalProduct);}
+
+    @PostMapping("/DigitalProduct")
+    public DigitalProduct requestProductController(
+            @RequestBody DigitalProduct digitalProduct) {
+
+        return (DigitalProduct) productServices.addProduct(digitalProduct);
+    }
+    @PostMapping("/PhysicalProduct")
+    public PhysicalProduct requestProductController(
+            @RequestBody PhysicalProduct physicalProduct){
+        return (PhysicalProduct) productServices.addProduct(physicalProduct);
+    }
+
 }
