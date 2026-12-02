@@ -1,6 +1,6 @@
 package uk.ac.westminster.products_api;
 
-public class DigitalProduct extends Product {
+public class DigitalProduct extends Product implements Discountable {
     private String downloadUrl;
     private double fileSizeMB;
 
@@ -32,4 +32,22 @@ public class DigitalProduct extends Product {
     public void setDigitalProductUrl(String digitalProductUrl) {
         downloadUrl = digitalProductUrl;
     }
+
+    @Override
+    public String getSummary(){
+        return  "Download url included" + getDigitalProductUrl() ;
+    }
+
+    @Override
+    public void applyDiscount(double rate) {
+
+    }
+
+    @Override
+    public double getDiscountPrice() {
+        return 0;
+    }
+
+
+
 }

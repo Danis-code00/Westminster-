@@ -27,7 +27,7 @@ public class ProductController {
     }
 
     @PostMapping("/products")
-    public Product requestProduct(@RequestBody Product product){
+    public Product requestProduct(@RequestBody DigitalProduct product){
         return productServices.addProduct(product);
     }
 
@@ -56,6 +56,10 @@ public class ProductController {
     public PhysicalProduct requestProductController(
             @RequestBody PhysicalProduct physicalProduct){
         return (PhysicalProduct) productServices.addProduct(physicalProduct);
+    }
+    @GetMapping("/products/summaries")
+    public List<String> getSummaries(){
+        return productServices.getallSummaries();
     }
 
 }
