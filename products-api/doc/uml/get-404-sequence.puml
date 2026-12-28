@@ -1,0 +1,18 @@
+@startuml
+title GET /products/999 (product does not exist)
+skinparam dpi 180
+actor Client
+participant "GlobalExceptionHandler" as H
+participant "ProductController" as C
+participant "ProductServices" as S
+participant "ProductRepository" as R
+
+Client -> C : GET /products/999
+C -> S : getProductById(999)
+S -> R : findById(999)
+R --> S : Optional.empty()
+S --> C : ProductNotFoundException
+C --> H : ProductNotFoundException
+H --> Client : 404 Not Found {message, status, timestamp}
+note over H, C : Simplified: strictly, Spring's DispatcherServlet calls the handler.
+@enduml
