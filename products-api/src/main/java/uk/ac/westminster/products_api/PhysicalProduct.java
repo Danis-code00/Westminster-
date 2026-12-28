@@ -1,5 +1,6 @@
 package uk.ac.westminster.products_api;
 
+
 public class PhysicalProduct extends Product{
     private double weightKg;
     private String dimensions;
@@ -9,7 +10,7 @@ public class PhysicalProduct extends Product{
     }
 
     public PhysicalProduct(
-            long id,
+            Long id,
             String name,
             double price,
             double weightKg,

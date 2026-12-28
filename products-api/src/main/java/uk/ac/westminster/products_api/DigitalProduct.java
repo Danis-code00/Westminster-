@@ -1,5 +1,6 @@
 package uk.ac.westminster.products_api;
 
+
 public class DigitalProduct extends Product implements Discountable {
     private String downloadUrl;
     private double fileSizeMB;
@@ -14,19 +15,21 @@ public class DigitalProduct extends Product implements Discountable {
         this.downloadUrl = downloadUrl;
     }
 
-    public double getDigitalProductSize() {
+    public double getFileSizeMB() {
 
         return fileSizeMB;
     }
 
-    public String getDigitalProductUrl() {
-
+    public String getDownloadUrl() {
         return downloadUrl;
     }
 
-    public void setDigitalProductSize(
-            double digitalProductSize) {
-        fileSizeMB = digitalProductSize;
+    public void setDownloadUrl(String downloadUrl) {
+        this.downloadUrl = downloadUrl;
+    }
+
+    public void setFileSizeMB(double fileSizeMB) {
+        this.fileSizeMB = fileSizeMB;
     }
 
     public void setDigitalProductUrl(String digitalProductUrl) {
@@ -35,7 +38,7 @@ public class DigitalProduct extends Product implements Discountable {
 
     @Override
     public String getSummary(){
-        return  "Download url included" + getDigitalProductUrl() ;
+        return  "Download url included" + getDownloadUrl() ;
     }
 
     @Override
