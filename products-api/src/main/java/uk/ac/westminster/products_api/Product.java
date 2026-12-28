@@ -11,7 +11,7 @@ public abstract class Product {
 
         this.id = id;
         this.name = name;
-        this.price = price;
+        setPrice(price);
     }
 
     public void setId(Long id) {
@@ -23,6 +23,9 @@ public abstract class Product {
     }
 
     public void setPrice(double price) {
+        if (price < 0) {
+            throw new IllegalArgumentException("Price cannot be negative");
+        }
         this.price = price;
     }
 
