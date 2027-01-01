@@ -28,8 +28,3 @@ doc/uml/post-sequence.png shows one request going through each layer in order. P
 
 Products are stored in memory in a HashMap. This is simple and keeps the focus on object-oriented design, but every new product is lost when the application restarts. Moving to a database would need a new class that implements ProductRepository, but ProductServices would stay the same.
 
-## Still to do
-
-1. Add web tests for DELETE and /products/PhysicalProduct 
-2. Move the sample customer out of CustomerController into a service 
-3. Write my AI-use notes
